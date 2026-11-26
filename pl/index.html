@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>StashWhisper — Transkrypcja Audio Offline dla Windows (Bez Subskrypcji)</title>
+  <meta name="description" content="Transkrybuj wykłady, spotkania i nagrania w 100% offline na komputerze z Windows. 99 języków, pełna prywatność bez chmury i jednorazowa płatność zamiast abonamentu TurboScribe lub Transkriptor.">
+  <link rel="canonical" href="https://stashwhisper.com/pl/">
+  <link rel="alternate" hreflang="x-default" href="https://stashwhisper.com/">
+  <link rel="alternate" hreflang="en" href="https://stashwhisper.com/">
+  <link rel="alternate" hreflang="tr" href="https://stashwhisper.com/tr/">
+  <link rel="alternate" hreflang="es" href="https://stashwhisper.com/es/">
+  <link rel="alternate" hreflang="de" href="https://stashwhisper.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://stashwhisper.com/fr/">
+  <link rel="alternate" hreflang="pt" href="https://stashwhisper.com/pt/">
+  <link rel="alternate" hreflang="it" href="https://stashwhisper.com/it/">
+  <link rel="alternate" hreflang="nl" href="https://stashwhisper.com/nl/">
+  <link rel="alternate" hreflang="pl" href="https://stashwhisper.com/pl/">
+  <link rel="alternate" hreflang="ru" href="https://stashwhisper.com/ru/">
+  <link rel="alternate" hreflang="ar" href="https://stashwhisper.com/ar/">
+  <link rel="alternate" hreflang="ja" href="https://stashwhisper.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://stashwhisper.com/ko/">
+  <link rel="alternate" hreflang="zh" href="https://stashwhisper.com/zh/">
+  <link rel="alternate" hreflang="hi" href="https://stashwhisper.com/hi/">
+  <meta name="robots" content="index, follow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gradient-text { background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-grid { background-image: linear-gradient(rgba(99,102,241,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,.055) 1px, transparent 1px); background-size: 40px 40px; }
+  </style>
+</head>
+<body class="bg-white text-slate-900">
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur border-b border-slate-200/70">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="/pl/" class="flex items-center gap-2">
+      <img src="/images/logo.png?v=2" alt="StashWhisper" width="36" height="36" class="w-9 h-9 rounded-xl">
+      <span class="font-bold text-lg tracking-tight">StashWhisper</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <div class="relative" id="lang-menu-wrap">
+  <button type="button" onclick="document.getElementById('lang-dropdown').classList.toggle('hidden')"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white/90 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+          aria-label="Select Language">
+    <span>🌐 PL</span>
+    <span class="text-[10px]">▼</span>
+  </button>
+  <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-48 max-h-80 overflow-y-auto rounded-xl bg-white border border-slate-200 shadow-xl p-1.5 z-50">
+    <a href="/" onclick="localStorage.setItem('sw_lang','en')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>English</span><span class="text-slate-400 font-mono">EN</span></a><a href="/tr/" onclick="localStorage.setItem('sw_lang','tr')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>Türkçe</span><span class="text-slate-400 font-mono">TR</span></a><a href="/es/" onclick="localStorage.setItem('sw_lang','es')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>Español</span><span class="text-slate-400 font-mono">ES</span></a><a href="/de/" onclick="localStorage.setItem('sw_lang','de')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>Deutsch</span><span class="text-slate-400 font-mono">DE</span></a><a href="/fr/" onclick="localStorage.setItem('sw_lang','fr')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>Français</span><span class="text-slate-400 font-mono">FR</span></a><a href="/pt/" onclick="localStorage.setItem('sw_lang','pt')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>Português</span><span class="text-slate-400 font-mono">PT</span></a><a href="/it/" onclick="localStorage.setItem('sw_lang','it')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>Italiano</span><span class="text-slate-400 font-mono">IT</span></a><a href="/nl/" onclick="localStorage.setItem('sw_lang','nl')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>Nederlands</span><span class="text-slate-400 font-mono">NL</span></a><a href="/pl/" onclick="localStorage.setItem('sw_lang','pl')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg bg-indigo-50 text-indigo-700 font-semibold"><span>Polski</span><span class="text-slate-400 font-mono">PL</span></a><a href="/ru/" onclick="localStorage.setItem('sw_lang','ru')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>Русский</span><span class="text-slate-400 font-mono">RU</span></a><a href="/ar/" onclick="localStorage.setItem('sw_lang','ar')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>العربية</span><span class="text-slate-400 font-mono">AR</span></a><a href="/ja/" onclick="localStorage.setItem('sw_lang','ja')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>日本語</span><span class="text-slate-400 font-mono">JA</span></a><a href="/ko/" onclick="localStorage.setItem('sw_lang','ko')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>한국어</span><span class="text-slate-400 font-mono">KO</span></a><a href="/zh/" onclick="localStorage.setItem('sw_lang','zh')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>中文</span><span class="text-slate-400 font-mono">ZH</span></a><a href="/hi/" onclick="localStorage.setItem('sw_lang','hi')" class="flex items-center justify-between px-3 py-2 text-xs rounded-lg text-slate-700 hover:bg-slate-50"><span>हिन्दी</span><span class="text-slate-400 font-mono">HI</span></a>
+  </div>
+</div>
+      <a href="https://apps.microsoft.com/detail/9nrwbh3l7wwh" target="_blank" rel="noopener noreferrer"
+         class="hidden sm:inline-flex px-4 py-2 rounded-lg bg-slate-950 text-white text-sm font-semibold hover:bg-slate-800 transition">
+        Pobierz z Microsoft Store
+      </a>
+    </div>
+  </nav>
+</header>
+
+<section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24 hero-grid">
+  <div class="max-w-4xl mx-auto px-5 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-sm font-medium mb-7">
+      <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+      <span>100% Lokalna AI Offline dla Windows</span>
+    </div>
+    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08]">
+      Transkrypcja Audio
+      <span class="block gradient-text">100% Offline na Windows</span>
+    </h1>
+    <p class="mt-7 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">Zamieniaj wykłady i spotkania na tekst <strong>bezpośrednio na swoim komputerze</strong> dzięki lokalnej AI Whisper. Zero wysyłania do chmury i brak miesięcznych opłat.</p>
+    <p class="mt-4 text-base font-semibold text-slate-700">🌍 Obsługa 99 języków wykrywanych automatycznie i całkowicie offline.</p>
+    <div class="mt-9 flex justify-center">
+      <a href="https://apps.microsoft.com/detail/9nrwbh3l7wwh" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center px-7 py-3.5 rounded-xl bg-slate-950 text-white font-semibold shadow-lg hover:bg-slate-800 transition">
+        Pobierz z Microsoft Store ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 bg-slate-50 border-y border-slate-100">
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-black">Dlaczego lokalna transkrypcja wygrywa z chmurą?</h2>
+      <p class="mt-3 text-slate-600">Porównanie z narzędziami abonamentowymi TurboScribe i Transkriptor:</p>
+    </div>
+    <div class="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <table class="w-full text-start border-collapse text-sm">
+        <thead>
+          <tr class="bg-slate-950 text-white">
+            <th class="p-4">#</th>
+            <th class="p-4 text-indigo-300 font-bold">StashWhisper</th>
+            <th class="p-4 text-slate-300">TurboScribe / Transkriptor</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr><td class="p-4 font-semibold">Przetwarzanie</td><td class="p-4 text-emerald-700 font-semibold">✓ 100% na Twoim PC (Offline)</td><td class="p-4 text-slate-600">Zewnętrzne serwery w chmurze</td></tr>
+          <tr><td class="p-4 font-semibold">Cena</td><td class="p-4 text-emerald-700 font-semibold">✓ Jednorazowy zakup ($19.99)</td><td class="p-4 text-slate-600">Miesięczny abonament</td></tr>
+          <tr><td class="p-4 font-semibold">Wymagany internet?</td><td class="p-4 text-emerald-700 font-semibold">✓ Nie — działa całkowicie offline</td><td class="p-4 text-slate-600">Tak (wymagane przesłanie pliku)</td></tr>
+          <tr><td class="p-4 font-semibold">Prywatność i RODO</td><td class="p-4 text-emerald-700 font-semibold">✓ Nagrania nie opuszczają PC</td><td class="p-4 text-slate-600">Przechowywanie na serwerach firm trzecich</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 bg-white">
+  <div class="max-w-4xl mx-auto px-5">
+    <h2 class="text-3xl font-black text-center">Wypróbuj za darmo. Kup raz na zawsze.</h2>
+    <div class="mt-10 grid md:grid-cols-2 gap-6">
+      <div class="rounded-3xl border border-slate-200 p-8">
+        <h3 class="text-xl font-bold">Wersja Próbna</h3>
+        <div class="mt-4"><span class="text-4xl font-black">$0</span> <span class="text-slate-500 text-sm">/ 3 pełne sesje za darmo</span></div>
+        <a href="https://apps.microsoft.com/detail/9nrwbh3l7wwh" target="_blank" rel="noopener noreferrer"
+           class="mt-8 block text-center py-3 rounded-xl border border-slate-300 font-semibold hover:bg-slate-50">Pobierz z Microsoft Store</a>
+      </div>
+      <div class="rounded-3xl bg-slate-950 text-white p-8">
+        <h3 class="text-xl font-bold">Licencja Dożywotnia Pro</h3>
+        <div class="mt-4"><span class="text-4xl font-black">$19.99</span> <span class="text-slate-400 text-sm">/ jednorazowa opłata bez abonamentu</span></div>
+        <a href="https://apps.microsoft.com/detail/9nrwbh3l7wwh" target="_blank" rel="noopener noreferrer"
+           class="mt-8 block text-center py-3 rounded-xl bg-white text-slate-950 font-bold hover:bg-slate-100">Pobierz z Microsoft Store</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 bg-slate-50 border-t border-slate-100">
+  <div class="max-w-3xl mx-auto px-5">
+    <h2 class="text-2xl sm:text-3xl font-black text-center">Często Zadawane Pytania</h2>
+    <div class="mt-8 space-y-4">
+      <details class="border border-slate-200 bg-white rounded-xl p-5" open>
+        <summary class="cursor-pointer font-semibold">Czy moje nagrania są wysyłane na serwer?</summary>
+        <p class="mt-3 text-slate-600 text-sm">Nie. Nagrywanie i transkrypcja odbywają się w 100% lokalnie na Twoim komputerze z Windows.</p>
+      </details>
+      <details class="border border-slate-200 bg-white rounded-xl p-5">
+        <summary class="cursor-pointer font-semibold">Czym różni się od TurboScribe i Transkriptor?</summary>
+        <p class="mt-3 text-slate-600 text-sm">Usługi chmurowe wymagają przesyłania plików i comiesięcznych opłat. StashWhisper działa offline za jednorazową opłatą.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-slate-950 text-slate-400 py-10 text-xs">
+  <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row justify-between gap-4">
+    <p>© 2026 Fırat Akol (StashWhisper). All rights reserved.</p>
+    <div class="flex flex-wrap gap-4">
+      <a href="/" class="hover:text-white">English</a>
+      <a href="/turboscribe-alternative.html" class="hover:text-white">TurboScribe Alternative</a>
+      <a href="/transkriptor-alternative.html" class="hover:text-white">Transkriptor Alternative</a>
+      <a href="/privacy.html" class="hover:text-white">Privacy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
